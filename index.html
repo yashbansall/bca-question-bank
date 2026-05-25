@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Previous Year Question Papers | Ace Your Exams</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            --primary-dark: #5a52d5;
+            --secondary-color: #6c757d;
+            --light-bg: #f8f9fa;
+            --dark-bg: #0f0c29;
+            --text-dark: #343a40;
+            --text-light: #fefefe;
+            --border-radius: 0.5rem;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            transition: background-color 0.3s ease-in-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-nav-login {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-nav-login:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-nav-signup {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.35);
+        }
+
+        .btn-nav-signup:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        .btn-nav-upload {
+            background: linear-gradient(135deg, #43E97B, #38f9d7);
+            color: #0f0c29;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-nav-upload:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            color: #0f0c29;
+        }
+
+        .user-badge {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f0eeff;
+            border: 1px solid #d4d0ff;
+            padding: 4px 14px 4px 8px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .user-badge .avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #FF6584);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .btn-nav-logout {
+            border: 2px solid #FF6584;
+            color: #FF6584;
+            border-radius: 50px;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            background: none;
+            cursor: pointer;
+            display: none;
+        }
+
+        .btn-nav-logout:hover {
+            background: #FF6584;
+            color: white;
+        }
+
+        /* --- Hero Section with Parallax --- */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(15, 12, 41, 0.75)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-light);
+            padding: 130px 0 100px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-weight: 800;
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-section .lead {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-section .btn-primary {
+            font-weight: 600;
+            padding: 13px 32px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.45);
+        }
+
+        .hero-section .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(108, 99, 255, 0.65);
+        }
+
+        .hero-section .btn-upload-hero {
+            font-weight: 600;
+            padding: 13px 32px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #43E97B, #38f9d7);
+            color: #0f0c29;
+            border: none;
+            box-shadow: 0 6px 20px rgba(67, 233, 123, 0.4);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hero-section .btn-upload-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(67, 233, 123, 0.6);
+            color: #0f0c29;
+        }
+
+        /* --- Stats Bar --- */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.82rem;
+            opacity: 0.85;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* --- Accordion --- */
+        #semesters .accordion-item {
+            border: none;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        #semesters .accordion-item:hover {
+            transform: translateY(-5px);
+        }
+
+        #semesters .accordion-button {
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #semesters .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(108, 99, 255, 0.25);
+        }
+
+        #semesters .accordion-button:not(.collapsed) {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: none;
+        }
+
+        #semesters .accordion-button::after {
+            filter: grayscale(1);
+            transition: transform 0.3s ease;
+        }
+
+        #semesters .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) invert(1);
+        }
+
+        #semesters .list-group-item {
+            border: none;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        #semesters .list-group-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .subject-controls {
+            gap: 0.5rem;
+        }
+
+        .subject-controls .form-select {
+            width: 130px;
+        }
+
+        .btn-view-paper {
+            width: 140px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-view-paper:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--light-bg);
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .team-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-dark);
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Contact Section --- */
+        .contact-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .form-floating>.form-control {
+            height: calc(3.5rem + 2px);
+            padding: 1rem;
+        }
+
+        .form-floating>label {
+            padding: 1rem;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--dark-bg);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer h5 {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: var(--text-light);
+        }
+
+        .footer .social-links a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* --- Program Selector --- */
+        .program-selector-wrap {
+            background: linear-gradient(135deg, #f0eeff 0%, #e8f4fd 100%);
+            border-bottom: 1px solid #ddd8ff;
+            padding: 2rem 0 1.5rem;
+        }
+
+        .program-selector-wrap .ps-title {
+            font-size: .8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--secondary-color);
+            margin-bottom: .9rem;
+        }
+
+        .program-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            justify-content: center;
+        }
+
+        .program-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .5rem 1.1rem;
+            border-radius: 50px;
+            font-size: .88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .25s ease;
+            background: white;
+            color: var(--secondary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .program-pill:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .program-pill.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(108, 99, 255, .4);
+            transform: translateY(-2px);
+        }
+
+        .program-pill i {
+            font-size: .9rem;
+        }
+
+        .active-program-badge {
+            display: inline-block;
+            margin-top: .6rem;
+            background: rgba(108, 99, 255, .12);
+            border: 1px solid rgba(108, 99, 255, .3);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: .25rem .9rem;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-book-open-reader"></i> BCA Question Bank
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#semesters">Semesters</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="sample-papers/MRSPTU BCA (Sem 1-6) Syllabus 2016 Batch onwards updated on 30.7.2018.pdf"
+                            target="_blank">
+                            <i class="fas fa-file-alt me-1"></i>Syllabus
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="upload.html" class="btn-nav-upload"><i class="fas fa-cloud-upload-alt me-1"></i>Upload</a>
+                    <div class="user-badge" id="userBadge">
+                        <div class="avatar" id="userAvatar">?</div>
+                        <span id="userName">User</span>
+                    </div>
+                    <a href="login.html" class="btn-nav-login" id="loginNavBtn">Login</a>
+                    <a href="signup.html" class="btn-nav-signup" id="signupNavBtn">Sign Up</a>
+                    <button class="btn-nav-logout" id="logoutNavBtn" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-3">BCA Previous Year<br>Question Papers</h1>
+            <p class="lead">Your ultimate resource to access question papers &amp; study notes from all semesters and
+                ace your exams.</p>
+            <div class="hero-btn-group mt-3">
+                <a href="#semesters" class="btn btn-primary btn-lg">
+                    <i class="fas fa-folder-open me-2"></i>Browse Papers
+                </a>
+                <a href="upload.html" class="btn-upload-hero btn-lg">
+                    <i class="fas fa-cloud-upload-alt me-2"></i>Upload Material
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Question
+                            Papers</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item"><span class="stat-num">6</span><span class="stat-label">Semesters
+                            Covered</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item"><span class="stat-num">10K+</span><span class="stat-label">Students
+                            Helped</span></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item"><span class="stat-num">Free</span><span class="stat-label">Always &amp;
+                            Forever</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Program Selector -->
+    <div class="program-selector-wrap" id="programSelectorWrap">
+        <div class="container text-center">
+            <p class="ps-title"><i class="fas fa-graduation-cap me-1"></i> Select Your Program</p>
+            <div class="program-pills" id="programPills">
+                <button class="program-pill active" data-program="BCA" id="pill-BCA" onclick="selectProgram('BCA')">
+                    <i class="fas fa-laptop-code"></i> BCA
+                </button>
+                <button class="program-pill" data-program="BCA (AI &amp; ML)" id="pill-BCAAIML"
+                    onclick="selectProgram('BCA (AI &amp; ML)')">
+                    <i class="fas fa-brain"></i> BCA (AI &amp; ML)
+                </button>
+                <button class="program-pill" data-program="BCA (Cloud Computing)" id="pill-BCACloud"
+                    onclick="selectProgram('BCA (Cloud Computing)')">
+                    <i class="fas fa-cloud"></i> BCA (Cloud Computing)
+                </button>
+                <button class="program-pill" data-program="BCA (Data Science)" id="pill-BCADS"
+                    onclick="selectProgram('BCA (Data Science)')">
+                    <i class="fas fa-chart-bar"></i> BCA (Data Science)
+                </button>
+                <button class="program-pill" data-program="BCA (Cyber Security)" id="pill-BCACs"
+                    onclick="selectProgram('BCA (Cyber Security)')">
+                    <i class="fas fa-shield-alt"></i> BCA (Cyber Security)
+                </button>
+            </div>
+            <div id="activeProgramBadge" class="active-program-badge mt-2">
+                Showing papers for: <strong id="activeProgramName">BCA</strong>
+            </div>
+        </div>
+    </div>
+
+    <section id="semesters">
+        <div class="container">
+            <h2 class="text-center section-title" id="semesterSectionTitle">BCA — Select Your Semester</h2>
+            <div id="noDataMsg" style="display:none;" class="text-center py-5">
+                <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Papers for this program coming soon!</h5>
+                <p class="text-secondary">We're working on adding content for this program. Meanwhile, explore BCA
+                    papers.</p>
+                <button class="btn btn-primary mt-2" onclick="selectProgram('BCA')">View BCA Papers</button>
+            </div>
+            <div class="accordion" id="semesterAccordion"></div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">About Our Team</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-5 col-md-6">
+                    <div class="team-card">
+                        <img src="img/WhatsApp Image 2025-10-09 at 19.06.54_89aec22a.jpg" class="team-image"
+                            alt="Yash Bansal">
+                        <h3 class="card-title">Yash Bansal</h3>
+                        <p class="text-primary mb-2 fw-bold">Developer & Content Manager</p>
+                        <p class="card-text text-secondary">Passionate about creating educational resources and helping
+                            BCA students excel in their studies.</p>
+                        <div class="social-links mt-3">
+                            <a href="https://www.linkedin.com/in/yash-bansal-456a3425a/" target="_blank"
+                                rel="noopener noreferrer"><i class="fab fa-linkedin fa-2x"></i></a>
+                            <a href="https://github.com/yashbansall" target="_blank" rel="noopener noreferrer"><i
+                                    class="fab fa-github fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-6">
+                    <div class="team-card">
+                        <img src="img/WhatsApp Image 2025-10-09 at 19.08.38_df97aaf9.jpg" class="team-image"
+                            alt="Manoj Kumar Jain">
+                        <h3 class="card-title">Manoj Kumar Jain</h3>
+                        <p class="text-primary mb-2 fw-bold">Technical Lead & Mentor</p>
+                        <p class="card-text text-secondary">Experienced educator dedicated to providing quality study
+                            materials and guidance to students.</p>
+                        <div class="social-links mt-3">
+                            <a href="https://www.linkedin.com/in/manoj-kumar-jain-25608835b/" target="_blank"
+                                rel="noopener noreferrer"><i class="fab fa-linkedin fa-2x"></i></a>
+                            <a href="#" target="_blank" rel="noopener noreferrer"><i
+                                    class="fab fa-github fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="text-center section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="contact-card">
+                        <div class="row g-0">
+                            <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center text-white p-5"
+                                style="background: var(--primary-color);">
+                                <div class="text-center">
+                                    <i class="fas fa-paper-plane fa-4x mb-4"></i>
+                                    <h3 class="fw-bold">Contact Us</h3>
+                                    <p>Have questions or feedback? We'd love to hear from you. Fill out the form and
+                                        we'll get back to you shortly.</p>
+                                    <div class="mt-4">
+                                        <p><i class="fas fa-envelope me-2"></i> bca-question-bank@gmail.com</p>
+                                        <p><i class="fas fa-map-marker-alt me-2"></i> Bathinda, Punjab, India</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 p-4 p-md-5">
+                                <form id="contactForm" action="https://formspree.io/f/xanepkrz" method="POST"
+                                    novalidate>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="name" name="name"
+                                            placeholder="Your Name" required>
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" id="email" name="email"
+                                            placeholder="Your Email" required>
+                                        <label for="email">Your Email</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="subject" name="subject"
+                                            placeholder="Subject" required>
+                                        <label for="subject">Subject</label>
+                                    </div>
+                                    <div class="form-floating mb-4">
+                                        <textarea class="form-control" id="message" name="message" style="height: 120px"
+                                            placeholder="Your Message" required></textarea>
+                                        <label for="message">Your Message</label>
+                                    </div>
+                                    <div id="form-status" class="mb-3"></div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-paper-plane me-2"></i> Send Message
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3"><i class="fas fa-book-open-reader"></i> BCA Question Bank</h5>
+                    <p>Your one-stop solution for BCA previous year question papers. We help students excel in their
+                        academic journey.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="ms-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="ms-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="ms-3"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Home</a></li>
+                        <li class="mb-2"><a href="#semesters">Semesters</a></li>
+                        <li class="mb-2"><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6 mb-4 mb-lg-0">
+                    <h5 class="mb-3">Study Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="https://www.geeksforgeeks.org/" target="_blank">GeeksforGeeks</a></li>
+                        <li class="mb-2"><a href="https://www.tutorialspoint.com/" target="_blank">Tutorials Point</a>
+                        </li>
+                        <li class="mb-2"><a href="https://www.javatpoint.com/" target="_blank">JavaTpoint</a></li>
+                        <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="mb-3">Programming Tools</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="https://www.onlinegdb.com/" target="_blank">Online Compiler</a></li>
+                        <li class="mb-2"><a href="https://github.com/" target="_blank">GitHub</a></li>
+                        <li class="mb-2"><a href="https://stackoverflow.com/" target="_blank">Stack Overflow</a></li>
+                        <li><a href="https://www.codecademy.com/" target="_blank">Codecademy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2024 BCA Question Bank. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ── Session awareness ──
+        (function () {
+            const user = JSON.parse(localStorage.getItem('bca_user') || 'null');
+            if (user) {
+                document.getElementById('userBadge').style.display = 'flex';
+                document.getElementById('userName').textContent = user.name.split(' ')[0];
+                document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+                document.getElementById('loginNavBtn').style.display = 'none';
+                document.getElementById('signupNavBtn').style.display = 'none';
+                document.getElementById('logoutNavBtn').style.display = 'inline-block';
+            }
+        })();
+        function logoutUser() {
+            localStorage.removeItem('bca_user');
+            window.location.reload();
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // --- Program-keyed paper data ---
+            const allProgramData = {
+                'BCA': {
+                    'Semester 1': {
+                        'Information Technology and Office Automation': { '2023': 'papers/sem1/ITOA_2023.pdf', '2022': 'sample-papers/year-2022/sem-1/jan-22/BCAP1102.pdf' },
+                        'Digital Electronics': { '2023': 'papers/sem1/DE_2023.pdf', '2022': 'sample-papers/year-2022/sem-1/jan-22/BCAP1103.pdf' },
+                        'Problem Solving Using C': { '2023': 'papers/sem1/C_2023.pdf', '2022': 'sample-papers/year-2022/sem-1/jan-22/BCAP1101.pdf' },
+                        'Communicative English': { '2023': 'papers/sem1/CE_2023.pdf', '2022': 'sample-papers/year-2022/sem-1/jan-22/BHUM0101.pdf' },
+                        'Human Value and Professional ethics': { '2023': 'papers/sem1/HVPE_2023.pdf', '2022': 'sample-papers/year-2022/sem-1/jan-22/BHUM0103.pdf' }
+                    },
+                    'Semester 2': {
+                        'Internet and its Application': { '2023': 'sample-papers/year-2023/sem-2/may-23/BCAP1-208.pdf', '2022': 'sample-papers/year-2022/sem-2/jun-22/BCAP1208.pdf' },
+                        'Object Oriented Programming Using C++': { '2023': 'sample-papers/year-2023/sem-2/may-23/BCAP1206.pdf', '2022': 'sample-papers/year-2022/sem-2/jun-22/BCAP1206.pdf' },
+                        'Multimedia and Application': { '2023': 'sample-papers/year-2023/sem-2/may-23/BCAP1209.pdf', '2022': 'sample-papers/year-2022/sem-2/jun-22/BCAP1209.pdf' },
+                        'Computer Organizaton and Architecture': { '2023': 'sample-papers/year-2023/sem-2/may-23/BCAP1207.pdf', '2022': 'sample-papers/year-2022/sem-2/jun-22/BCAP1207.pdf' },
+                        'Fundamentals of Mathematics': { '2023': 'sample-papers/year-2023/sem-2/may-23/BMAT0204.pdf', '2022': 'sample-papers/year-2022/sem-2/jun-22/BMAT0204.pdf' }
+                    },
+                    'Semester 3': {
+                        'Data Structures': { '2023': 'sample-papers/year-2023/sem-3/dec-23/BCAP1312.pdf', '2022': 'sample-papers/year-2022/sem-3/jan-22/BCAP1-312.pdf' },
+                        'Programming in Java': { '2023': 'sample-papers/year-2023/sem-3/dec-23/BCAP1313.pdf', '2022': 'sample-papers/year-2022/sem-3/jan-22/BCAP1-313.pdf' },
+                        'Technical English': { '2023': 'sample-papers/year-2023/sem-3/dec-23/BHUM0106.pdf', '2022': 'sample-papers/year-2022/sem-3/jan-22/BHUM0-106.pdf' },
+                        'Introduction to Microprocessors': { '2023': 'sample-papers/year-2023/sem-3/dec-23/BCAP1356.pdf', '2022': 'sample-papers/year-2022/sem-3/jan-22/BCAP1-356.pdf' },
+                        'Discrete Structures': { '2023': 'sample-papers/year-2023/sem-3/dec-23/BCAP.1314.pdf', '2022': 'sample-papers/year-2022/sem-3/jun-22/BCAP1314.pdf' }
+                    },
+                    'Semester 4': {
+                        'Operating System': { '2023': 'sample-papers/year-2023/sem-4/dec-23/BCAP1417.pdf', '2022': 'sample-papers/year-2022/sem-4/jan-22/BCAP1-417.pdf' },
+                        'Android Application Development': { '2023': 'sample-papers/year-2023/sem-4/dec-23/BCAP1418.pdf', '2022': 'sample-papers/year-2022/sem-4/jan-22/BCAP1-418.pdf' },
+                        'Database Management System': { '2023': 'sample-papers/year-2023/sem-4/dec-23/BCAP1419.pdf', '2022': 'sample-papers/year-2022/sem-4/jan-22/BCAP1-419.pdf' },
+                        'Software Engineering': { '2023': 'sample-papers/year-2023/sem-4/dec-23/BCAP1458.pdf', '2022': 'sample-papers/year-2022/sem-4/jan-22/BCAP1458.pdf' }
+                    },
+                    'Semester 5': {
+                        'Linux Administration': { '2023': 'sample-papers/year-2023/dec-5/dec-23/BCAP1522.pdf', '2022': 'sample-papers/year-2022/sem-5/jan-22/BCAP1522.pdf' },
+                        'Programming in ASP.Net': { '2023': 'sample-papers/year-2023/dec-5/dec-23/BCAP1523.pdf', '2022': 'sample-papers/year-2022/sem-5/jan-22/BCAP1-523.pdf' },
+                        'Computer Networks': { '2023': 'sample-papers/year-2023/dec-5/dec-23/BCAP1524.pdf', '2022': 'sample-papers/year-2022/sem-5/jun-22/BCAP1524.pdf' },
+                        'Artificial Intelligence': { '2023': 'sample-papers/year-2023/dec-5/dec-23/BCAP1561.pdf', '2022': 'sample-papers/year-2022/sem-5/jan-22/BCAP1561.pdf' }
+                    },
+                    'Semester 6': {
+                        'Computer Graphics': { '2023': 'sample-papers/year-2023/sem-6/may-23/BCAP1627.pdf', '2022': 'sample-papers/year-2022/sem-6/jan-22/BCAP1627.pdf' },
+                        'Emerging Trends in Information Technology': { '2023': 'sample-papers/year-2023/sem-6/may-23/BCAP1628.pdf', '2022': 'sample-papers/year-2022/sem-6/jan-22/BCAP1628.pdf' },
+                        'Major Project': { '2023': 'not-available', '2022': 'not-available' },
+                        'Big Data': { '2023': 'sample-papers/year-2023/sem-6/may-23/BCAP1662.pdf', '2022': 'not-available' }
+                    }
+                } // end BCA
+            };
+
+            // Placeholder data for other programs — add real papers here
+            allProgramData['BCA (AI & ML)'] = {
+                'Semester 1': allProgramData['BCA']['Semester 1'],
+                'Semester 2': allProgramData['BCA']['Semester 2'],
+                'Semester 3': allProgramData['BCA']['Semester 3'],
+                'Semester 4': allProgramData['BCA']['Semester 4'],
+                'Semester 5': { 'Machine Learning': { '2023': 'not-available' }, 'Deep Learning': { '2023': 'not-available' }, 'Natural Language Processing': { '2023': 'not-available' } },
+                'Semester 6': { 'AI Project': { '2023': 'not-available' } }
+            };
+            // Cloud, DS, CyberSec intentionally empty to show "coming soon"
+            allProgramData['BCA (Cloud Computing)'] = {};
+            allProgramData['BCA (Data Science)']    = {};
+            allProgramData['BCA (Cyber Security)']  = {};
+
+            let currentProgram = 'BCA';
+
+            // Auto-select program from logged-in user profile
+            (function () {
+                    const user = JSON.parse(localStorage.getItem('bca_user') || 'null');
+                    if (user && user.program && allProgramData[user.program] !== undefined) {
+                        currentProgram = user.program;
+                    }
+                })();
+
+            // --- Build accordion for a given program ---
+            function buildAccordion(program) {
+                const semesterData = allProgramData[program] || {};
+                const accordionContainer = document.getElementById('semesterAccordion');
+                const noDataMsg = document.getElementById('noDataMsg');
+                const sectionTitle = document.getElementById('semesterSectionTitle');
+                const badge = document.getElementById('activeProgramName');
+
+                sectionTitle.textContent = program + ' — Select Your Semester';
+                badge.textContent = program;
+
+                // Update pills
+                document.querySelectorAll('.program-pill').forEach(p => {
+                    p.classList.toggle('active', p.dataset.program === program);
+                });
+
+                if (Object.keys(semesterData).length === 0) {
+                    accordionContainer.innerHTML = '';
+                    noDataMsg.style.display = 'block';
+                    return;
+                }
+                noDataMsg.style.display = 'none';
+
+                let accordionHTML = '';
+                Object.keys(semesterData).forEach((semester, index) => {
+                    const semesterId = `sem${index + 1}`;
+                    const subjects = semesterData[semester];
+                    let subjectsHTML = '<div class="list-group list-group-flush">';
+                    Object.keys(subjects).forEach(subject => {
+                        const subjectId = subject.replace(/\s+/g, '-').toLowerCase();
+                        const years = Object.keys(subjects[subject]);
+                        subjectsHTML += `
+                            <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center py-3">
+                                <h5 class="mb-2 mb-md-0 me-3">${subject}</h5>
+                                <div class="d-flex align-items-center subject-controls">
+                                    <select class="form-select form-select-sm" id="year-${semesterId}-${subjectId}">
+                                        <option selected disabled>Select Year</option>
+                                        ${years.map(y => `<option value="${y}">${y}</option>`).join('')}
+                                    </select>
+                                    <button class="btn btn-primary btn-sm btn-view-paper"
+                                        onclick="viewPaper('${program}','${semester}','${subject}','year-${semesterId}-${subjectId}')">
+                                        <i class="fas fa-file-pdf me-1"></i> View Paper
+                                    </button>
+                                </div>
+                            </div>`;
+                    });
+                    subjectsHTML += '</div>';
+                    accordionHTML += `
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading-${semesterId}">
+                                <button class="accordion-button ${index > 0 ? 'collapsed' : ''}" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#collapse-${semesterId}">
+                                    <i class="fas fa-book me-3"></i> ${semester}
+                                </button>
+                            </h2>
+                            <div id="collapse-${semesterId}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}"
+                                data-bs-parent="#semesterAccordion">
+                                <div class="accordion-body p-0">${subjectsHTML}</div>
+                            </div>
+                        </div>`;
+                });
+                accordionContainer.innerHTML = accordionHTML;
+            }
+
+            // Expose selectProgram globally
+            window.selectProgram = function (program) {
+                currentProgram = program;
+                buildAccordion(program);
+            };
+
+            // Initial render
+            buildAccordion(currentProgram);
+
+            // --- View Paper ---
+            window.viewPaper = function (program, semester, subject, yearSelectId) {
+                const yearSelect = document.getElementById(yearSelectId);
+                const selectedYear = yearSelect.value;
+                const button = yearSelect.nextElementSibling;
+                const originalButtonHTML = button.innerHTML;
+
+                if (!selectedYear || selectedYear === 'Select Year') {
+                    alert('Please select a year first.');
+                    return;
+                }
+                const paperPath = allProgramData[program]?.[semester]?.[subject]?.[selectedYear];
+                if (!paperPath || paperPath === 'not-available') {
+                    alert('Sorry, the paper for the selected year is not available.');
+                    return;
+                }
+                button.disabled = true;
+                button.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Loading...`;
+                setTimeout(() => {
+                    try {
+                        const w = window.open(paperPath, '_blank');
+                        if (!w) throw new Error('blocked');
+                    } catch (e) {
+                        alert('Failed to open paper. Please disable your popup blocker.');
+                    } finally {
+                        button.disabled = false;
+                        button.innerHTML = originalButtonHTML;
+                    }
+                }, 800);
+            };
+
+            // --- Contact Form Handling ---
+            const contactForm = document.getElementById('contactForm');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const form = e.target;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalButtonText = submitBtn.innerHTML;
+
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...`;
+
+                const data = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                }).then(response => {
+                    if (response.ok) {
+                        formStatus.innerHTML = `<div class="alert alert-success">Message sent successfully! We'll get back to you soon.</div>`;
+                        form.reset();
+                    } else {
+                        response.json().then(data => {
+                            formStatus.innerHTML = `<div class="alert alert-danger">${data.errors.map(error => error.message).join(", ")}</div>`;
+                        });
+                    }
+                }).catch(error => {
+                    formStatus.innerHTML = `<div class="alert alert-danger">Oops! There was a problem sending your message. Please try again.</div>`;
+                }).finally(() => {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalButtonText;
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
